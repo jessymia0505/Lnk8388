@@ -22,6 +22,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import AdPlacement from "./components/AdPlacement";
 import { ParkingSpot, TrafficAlert, CityTip, Notification, Reservation } from "./types";
 import {
   INITIAL_PARKING_SPOTS,
@@ -96,6 +97,23 @@ export default function App() {
   const [simulatedRouteSpot, setSimulatedRouteSpot] = useState<ParkingSpot | null>(null);
   const [showRouteModal, setShowRouteModal] = useState<boolean>(false);
   const [showResetConfirmModal, setShowResetConfirmModal] = useState<boolean>(false);
+
+  // Global ad monetization script loading asynchronous integration
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://pl29589315.effectivecpmnetwork.com/a6/3b/98/a63b98e331ce3285ed114ef6fa347e25.js";
+    script.async = true;
+    script.setAttribute("data-cfasync", "false");
+    script.onerror = () => {
+       console.warn("Ad network script failed to load. Native optimization fallbacks are fully online.");
+    };
+    document.head.appendChild(script);
+    return () => {
+      if (document.head.contains(script)) {
+        document.head.removeChild(script);
+      }
+    };
+  }, []);
 
   // Side-effect persistence
   useEffect(() => {
@@ -563,6 +581,9 @@ We highly recommend reserving at **${matched.name}** at ${matched.address} (${ma
           })}
         </div>
 
+        {/* Global Header Banner Ad Placement */}
+        <AdPlacement type="header" />
+
         {/* Content Tabs Switcher */}
         <AnimatePresence mode="wait">
           <motion.div
@@ -578,7 +599,7 @@ We highly recommend reserving at **${matched.name}** at ${matched.address} (${ma
               <div className="space-y-8">
                 
                 {/* Dashboard grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
                   
                   {/* SEARCH AND FILTERS MINI BOX */}
                   <div className="glass-panel rounded-2xl p-6 border border-cyan-950/40 flex flex-col justify-between">
@@ -768,7 +789,15 @@ We highly recommend reserving at **${matched.name}** at ${matched.address} (${ma
                     </button>
                   </div>
 
+                  {/* DESKTOP SIDEBAR AD PLACEMENT */}
+                  <div className="hidden lg:block lg:col-span-1 h-full">
+                    <AdPlacement type="sidebar" />
+                  </div>
+
                 </div>
+
+                {/* IN-CONTENT COMPACT AD PLACEMENT */}
+                <AdPlacement type="in-content" />
 
                 {/* FAVORITES SPOT QUICK PANEL */}
                 <div className="glass-panel rounded-2xl p-6 border border-cyan-950/40">
@@ -1474,6 +1503,9 @@ We highly recommend reserving at **${matched.name}** at ${matched.address} (${ma
 
       </main>
 
+      {/* GLOBAL FOOTER AD PLACEMENT */}
+      <AdPlacement type="footer" />
+
       {/* FOOTER BAR */}
       <footer className="w-full mt-24 border-t border-cyan-950/40 py-8 bg-slate-950/90 text-center text-xs font-sans text-slate-500">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -1717,6 +1749,9 @@ We highly recommend reserving at **${matched.name}** at ${matched.address} (${ma
           </div>
         )}
       </AnimatePresence>
+
+      {/* GLOBAL DISMISSIBLE FLOATING MOBILE AD PLACEMENT */}
+      <AdPlacement type="floating-mobile" />
 
     </div>
   );
