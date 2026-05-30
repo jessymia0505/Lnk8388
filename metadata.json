@@ -1,0 +1,6 @@
+{
+  "name": "ParkEasy",
+  "description": "Smart responsive parking assistant to easily locate, reserve, and navigate nearby spots in real-time, avoid traffic bottlenecks, and view smart city traffic analytics.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
